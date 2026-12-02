@@ -1,7 +1,7 @@
 ---
 type: pkm
 created: 2026-10-15
-updated: 2026-11-11
+updated: 2026-12-02
 role: how this vault works
 ---
 # [[how we use this vault]]
@@ -13,6 +13,8 @@ How notes are organized in this vault. Note shape follows [[owner writing and no
 ## folders
 - Keep folders **one level deep**, with no subfolders
 - Use lowercase file and folder names
+- Develop and check preliminary notes in [[drafts]]
+- Keep topic folders mostly for notes you trust and want to maintain
 - `agents/` holds one note per agent, with its purpose, instructions, and routines; [[agents]] is the hub
 - `to bots/` and `to human/` are handoff folders, covered below
 - `daily/` holds daily notes, one per day named `YYYY-MM-DD`, created by the Periodic Notes community plugin (by Liam Cain), set up for daily notes only with `daily` as its folder. The morning brief seeds it. Check items off in place and never move them between sections. [[about daily]] has the details, including the `## activity` section
@@ -84,3 +86,4 @@ How notes are organized in this vault. Note shape follows [[owner writing and no
 - YYYY-MM-DD (kind/agent name): added [[human]], [[potluck]], and the `role` property for rule notes
 - YYYY-MM-DD (kind/agent name): moved the valuable-notes rule into [[a vault note is an idea not a log]]
 - YYYY-MM-DD (kind/agent name): added `finds/` and `skills/`, `type: find`, and pointed status lines at their own convention note
+- 2026-12-02 (openmausbot/worm): documented when to use the drafts folder
