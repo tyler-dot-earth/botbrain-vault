@@ -10,7 +10,8 @@ body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .
 
 /* Pad the sides so the callout's contents line up with the text around it. */
 body:not(.block-width-off) .markdown-preview-sizer:not(.hover-popover *) > .el-div > .callout,
-body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .callout {
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .callout,
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .markdown-rendered > .callout {
   padding-inline: max(var(--callout-padding), calc((var(--block-width-max) - var(--file-line-width)) / 2));
 }
 
@@ -18,7 +19,8 @@ body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .
    was added, so code, Mermaid, and embeds in the callout can grow back into it
    and span the callout. Nested callouts don't get the extra padding. */
 body:not(.block-width-off) .markdown-preview-sizer:not(.hover-popover *) > .el-div > .callout,
-body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .callout {
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .callout,
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .markdown-rendered > .callout {
   --callout-wide-extra: calc(max(var(--callout-padding), calc((var(--block-width-max) - var(--file-line-width)) / 2)) - var(--callout-padding));
 }
 
