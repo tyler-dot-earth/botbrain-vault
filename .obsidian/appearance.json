@@ -7,6 +7,8 @@
   "textFontFamily": "Inter Variable,Inter",
   "monospaceFontFamily": "Dank Mono",
   "enabledCssSnippets": [
-    "font"
+    "font",
+    "full-width-codeblocks",
+    "full-width-callouts"
   ]
 }

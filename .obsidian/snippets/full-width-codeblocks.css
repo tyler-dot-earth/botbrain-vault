@@ -1,0 +1,147 @@
+/* Hover popovers keep their normal width; pane-width units exceed the popup. */
+/* Baseline: give ordinary fenced code blocks the same width as table-max.
+   Keep other rendered widgets (Bases, Dataview, etc.) on their own settings.
+   Scope to top-level blocks so callouts and list indentation stay intact.
+   Code inside an embed (even one in a callout) fills the embed, which the embed
+   rules below size to its container. */
+body:not(.block-width-off) .markdown-preview-sizer:not(.hover-popover *) > .el-pre:has(> pre),
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .HyperMD-codeblock:not(.HyperMD-list-line) {
+  width: var(--block-width-max) !important;
+  max-width: var(--block-width-max) !important;
+  justify-self: center;
+}
+
+/* Mermaid renders as a widget in Live Preview and inside el-pre in reading view. */
+body:not(.block-width-off) .markdown-preview-sizer:not(.hover-popover *) > .el-pre:has(.mermaid),
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-preview-code-block:has(.mermaid) {
+  width: var(--block-width-max) !important;
+  max-width: var(--block-width-max) !important;
+  justify-self: center;
+}
+
+/* Remove Mermaid's intrinsic SVG width cap so diagrams can fill the block. */
+body:not(.block-width-off) .markdown-preview-sizer:not(.hover-popover *) > .el-pre .mermaid svg,
+body:not(.block-width-off) .cm-content:not(.hover-popover *) > .cm-preview-code-block .mermaid svg {
+  width: 100%;
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* Standalone note embeds use the pane width, with their own readable column.
+   Direct-child selectors leave embeds inside lists and callouts alone. */
+body:not(.block-width-off) .markdown-preview-sizer:not(.hover-popover *) > .el-p:has(> .markdown-embed, > p > .markdown-embed),
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block:has(> .markdown-embed),
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .markdown-embed {
+  width: var(--block-width-max) !important;
+  max-width: var(--block-width-max) !important;
+  justify-self: center;
+}
+
+/* Resolve container units inside the embed against its available content area,
+   so wide blocks respect the embed's border and padding at every nesting level. */
+body:not(.block-width-off) .markdown-embed:not(.hover-popover *, .image-embed) > .markdown-embed-content {
+  container-type: inline-size;
+  /* Inset by the callout padding on each side, so wide blocks clear the embed edge. */
+  --block-width-max: calc(100cqw - (var(--callout-padding) * 2));
+  --block-width-wide: min(100cqw, var(--line-width-wide));
+  --block-width-offset: 0px;
+}
+
+body:not(.block-width-off) .markdown-embed:not(.hover-popover *, .image-embed) .markdown-preview-sizer {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: auto;
+  padding-inline: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+/* Baseline's table/image/Base rules and the code rules above can override
+   this low-specificity default for individual wide blocks. */
+:where(body:not(.block-width-off) .markdown-embed:not(.hover-popover *, .image-embed) .markdown-preview-sizer > *) {
+  box-sizing: border-box;
+  width: min(100%, var(--file-line-width));
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Callouts: Obsidian indents callout content with padding and Baseline adds a
+   margin for the icon, so body text sat one indent past the title.
+   Drop Obsidian's indent so text lines up with the title text. */
+body:not(.block-width-off) .callout-content {
+  --callout-content-indent: 0px;
+}
+
+/* Code, Mermaid, and note embeds in a callout reach back under the icon,
+   filling the callout from the icon's left edge to the right padding. */
+body:not(.block-width-off) .callout-content > :is(pre, .block-language-mermaid, .mermaid, .el-pre, div.markdown-embed) {
+  margin-inline-start: calc(-1 * (var(--icon-size) + var(--size-4-2)) - var(--callout-wide-extra, 0px)) !important;
+  width: calc(100% + var(--icon-size) + var(--size-4-2) + 2 * var(--callout-wide-extra, 0px)) !important;
+  max-width: none !important;
+}
+
+/* An embed in a callout renders inline inside a paragraph, so make it a block
+   before pulling it under the icon like the rules above. */
+body:not(.block-width-off) .callout-content > p > .markdown-embed:not(.image-embed) {
+  display: block;
+  margin-inline-start: calc(-1 * (var(--icon-size) + var(--size-4-2)) - var(--callout-wide-extra, 0px)) !important;
+  width: calc(100% + var(--icon-size) + var(--size-4-2) + 2 * var(--callout-wide-extra, 0px)) !important;
+  max-width: none !important;
+}
+
+/* Let Mermaid diagrams in a callout fill their block, like top-level ones. */
+body:not(.block-width-off) .callout-content .mermaid svg {
+  width: 100%;
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* An embed on its own line under a list item spans the pane like a top-level
+   embed. Drop the line's list indent so the embed can center on the page;
+   its content keeps the readable column from the embed rules above. */
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .HyperMD-list-line-nobullet:has(> .markdown-embed) {
+  padding-inline-start: 0 !important;
+  text-indent: 0 !important;
+}
+
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .HyperMD-list-line-nobullet > .markdown-embed:not(.image-embed) {
+  width: var(--block-width-max) !important;
+  max-width: var(--block-width-max) !important;
+  margin-inline-start: calc((100% - var(--block-width-max)) / 2) !important;
+}
+
+/* Live Preview draws a code block nested in a list from the bullet's edge,
+   with the list's leading spaces as code and no padding, so wrapped lines hit
+   the edge. Match reading view: start the block at the list text, pad it, and
+   pull the first row back over the two indent spaces. */
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-codeblock.HyperMD-list-line {
+  margin-inline-start: var(--list-indent) !important;
+  padding-inline: var(--size-4-4) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-codeblock.HyperMD-list-line:not(.HyperMD-codeblock-begin, .HyperMD-codeblock-end) {
+  text-indent: -2ch;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-codeblock.HyperMD-list-line .cm-hmd-list-indent {
+  display: none;
+}
+
+/* Rendered code blocks scroll inside <pre>, and the copy button is pinned to
+   <pre>, so it slid away with the code. Scroll the <code> instead, so the
+   button stays in the corner. */
+.markdown-rendered pre:has(> code):has(> .copy-code-button) {
+  overflow-x: hidden !important;
+}
+
+.markdown-rendered pre:has(> .copy-code-button) > code {
+  display: block;
+  overflow-x: auto;
+}
+
+/* The embed reserves a scrollbar gutter on the right only, which pushed its
+   readable column a few pixels left of the page's. Reserve it on both sides. */
+body:not(.block-width-off) .markdown-embed:not(.hover-popover *, .image-embed) .markdown-preview-view {
+  scrollbar-gutter: stable both-edges;
+}
