@@ -1,29 +1,28 @@
-/* Experimental: top-level callouts span the wide block width like code blocks,
-   while their title and body stay in the page's readable column.
+/* Experimental: a top-level callout spans the wide block width like a code block,
+   but only when it holds something that wants the room: code, Mermaid, or an embed.
+   Its title and text stay in the page's readable column.
    Its own snippet so it can be switched off in Appearance → CSS snippets. */
-body:not(.block-width-off) .markdown-preview-sizer:not(.hover-popover *) > .el-div:has(> .callout),
-body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout {
+
+
+body:not(.block-width-off) .markdown-preview-sizer:not(.hover-popover *) > .el-div:has(> .callout .callout-content :is(pre, .mermaid, .block-language-mermaid, .markdown-embed:not(.image-embed))),
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout:has(.callout-content :is(pre, .mermaid, .block-language-mermaid, .markdown-embed:not(.image-embed))) {
   width: var(--block-width-max) !important;
   max-width: var(--block-width-max) !important;
   justify-self: center;
 }
 
-/* Pad the sides so the callout's contents line up with the text around it. */
-body:not(.block-width-off) .markdown-preview-sizer:not(.hover-popover *) > .el-div > .callout,
-body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .callout,
-body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .markdown-rendered > .callout {
+/* Pad the sides so the callout's title and text line up with the text around it,
+   and tell the wide-block rules in full-width-codeblocks.css how much padding was
+   added, so code, Mermaid, and embeds can grow back into it and span the callout.
+   In Live Preview the callout sits in an extra .markdown-rendered wrapper. */
+body:not(.block-width-off) .markdown-preview-sizer:not(.hover-popover *) > .el-div > .callout:has(> .callout-content :is(pre, .mermaid, .block-language-mermaid, .markdown-embed:not(.image-embed))),
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .callout:has(> .callout-content :is(pre, .mermaid, .block-language-mermaid, .markdown-embed:not(.image-embed))),
+body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .markdown-rendered > .callout:has(> .callout-content :is(pre, .mermaid, .block-language-mermaid, .markdown-embed:not(.image-embed))) {
   padding-inline: max(var(--callout-padding), calc((var(--block-width-max) - var(--file-line-width)) / 2));
-}
-
-/* Tell the wide-block rules in full-width-codeblocks.css how much side padding
-   was added, so code, Mermaid, and embeds in the callout can grow back into it
-   and span the callout. Nested callouts don't get the extra padding. */
-body:not(.block-width-off) .markdown-preview-sizer:not(.hover-popover *) > .el-div > .callout,
-body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .callout,
-body:not(.block-width-off) .markdown-source-view:not(.hover-popover *).mod-cm6 .cm-content > .cm-embed-block.cm-callout > .markdown-rendered > .callout {
   --callout-wide-extra: calc(max(var(--callout-padding), calc((var(--block-width-max) - var(--file-line-width)) / 2)) - var(--callout-padding));
 }
 
+/* Nested callouts don't get the extra padding. */
 .callout .callout {
   --callout-wide-extra: 0px;
 }
